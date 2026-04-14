@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para o Amor da Minha Vida ❤️</title>
+
+    <style>
+        body {
+            background: #0a0a0a;
+            color: white;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 400px;
+            padding: 20px;
+        }
+
+        img {
+            width: 250px;
+            margin-top: 20px;
+            border-radius: 15px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-principal {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        .btn-principal:hover {
+            background: #ff758f;
+        }
+
+        input {
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            width: 80%;
+            text-align: center;
+            outline: none;
+        }
+
+        #senhaTela, #diario, #final, #declaracao {
+            display: none;
+        }
+
+        .yes { background: #2ecc71; color: white; margin-right: 10px; }
+        .no { background: #e74c3c; color: white; }
+
+        #texto-amor {
+            font-style: italic;
+            line-height: 1.6;
+            font-size: 1.1em;
+            background: rgba(255, 77, 109, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #ff4d6d;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container" id="capa">
+        <img src="https://3.bp.blogspot.com/-GCfaczfYlwc/XAOd7HwrfPI/AAAAAAAAWi0/GeKT5jDjofcjXCixyjlhjT0ZnnfCb0gsACLcBGAs/s1600/Paisagem%2Brom%25C3%25A2ntica.png">
+        <p>Este pequeno site foi feito especialmente para você.</p>
+        <button class="btn-principal" onclick="abrirSenha()">Abrir o diário</button>
+    </div>
+
+    <div class="container" id="senhaTela">
+        <h2>Digite a senha</h2>
+        <p style="font-size: 0.8em; color: #666;">Dica: Seu nome + 007</p>
+        <input type="password" id="senha" placeholder="Senha">
+        <br>
+        <button class="btn-principal" onclick="entrar()">Entrar</button>
+    </div>
+
+    <div class="container" id="diario">
+        <h2>Diário</h2>
+        <p id="texto" style="min-height: 80px; font-size: 1.2em;"></p>
+        <button class="btn-principal" onclick="proximo()">Virar página</button>
+    </div>
+
+    <div class="container" id="final">
+        <h2>🧸</h2>
+        <p>Chegamos ao final desse pequeno diário.</p>
+        <h2>Você se interessou?</h2>
+        <button class="yes" onclick="mostrarAmor()">Se interessou</button>
+        <button class="no" onclick="alert('Tudo bem, o que importa é a amizade! 😊')">Não se interessou</button>
+    </div>
+
+    <div class="container" id="declaracao">
+        <h1 style="color: #ff4d6d;">Eu te amo! ❤️</h1>
+        <div id="texto-amor">
+            "Desde que você surgiu, meu mundo ganhou cores que eu nem sabia que existiam. <br><br>
+            Cada conversa nossa é um capítulo que eu amo reler, e cada sorriso seu é o que me motiva a criar coisas assim, só para te ver feliz. <br><br>
+            Você é única, especial e muito mais importante do que imagina."
+        </div>
+        <img src="https://img.freepik.com/vetores-premium/urso-fofo-com-coracoescartao-com-urso-fofo-e-coracoes-caindo-do-envelopeilustracao-vetorial_635979-131.jpg" style="width:120px; opacity: 0.8;">
+    </div>
+
+    <script>
+        let paginas = [
+            "Talvez isso pareça estranho...",
+            "Mas eu quis fazer algo diferente.",
+            "Algo que não fosse apenas uma mensagem.",
+            "Então pensei em criar algo único.",
+            "Algo que fosse feito especialmente para você.",
+            "Cada página desse pequeno diário tem um pouco do que pensei em dizer.",
+            "Mesmo que seja simples, é algo verdadeiro.",
+            "E agora chegamos na última página..."
+        ];
+
+        let pagina = 0;
+
+        function abrirSenha() {
+            document.getElementById("capa").style.display = "none";
+            document.getElementById("senhaTela").style.display = "block";
+        }
+
+        function entrar() {
+            let senha = document.getElementById("senha").value;
+            if(senha === "Adriana007") {
+                document.getElementById("senhaTela").style.display = "none";
+                document.getElementById("diario").style.display = "block";
+                document.getElementById("texto").innerText = paginas[0];
+            } else {
+                alert("Senha errada! Tente novamente.");
+            }
+        }
+
+        function proximo() {
+            pagina++;
+            if(pagina < paginas.length) {
+                document.getElementById("texto").innerText = paginas[pagina];
+            } else {
+                document.getElementById("diario").style.display = "none";
+                document.getElementById("final").style.display = "block";
+            }
+        }
+
+        function mostrarAmor() {
+            document.getElementById("final").style.display = "none";
+            document.getElementById("declaracao").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
